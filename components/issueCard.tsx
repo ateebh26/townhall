@@ -7,10 +7,13 @@ destructured prop that there's an property named issue that has a type named iss
 
 export default function IssueCard({issue} : {issue: Issue}) {
     return (
-        <div className="rounded-xl border border-gray-700 bg-gray-800 p-5 flex flex-col gap-3">
+        <div className="rounded-xl border border-gray-700 bg-gray-800 p-5 flex flex-col gap-3 shadow-xl/30 shadow-gray-700">
             <div className="flex justify-between items-center"> 
-                <p>Issue #{issue.id}</p>   
-                <p>{issue.status}</p>
+                <p>Issue #{issue.id}</p>
+
+                    <div className="border border-gray-500 bg-gray-600 rounded-xl p-1.5">
+                        <p>{issue.status}</p>
+                    </div>
             </div>
 
             <h2 className="text-2xl">{issue.title}</h2>
@@ -18,7 +21,7 @@ export default function IssueCard({issue} : {issue: Issue}) {
 
             <div className="flex justify-between items-center"> 
                 <p>⬆{issue.upvotes.toString()}</p>
-                <button>Open</button>
+                <button>Open issue</button>
             </div>
         </div>
     );
