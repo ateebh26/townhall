@@ -1,0 +1,25 @@
+import { Issue } from "../types/issue"
+
+/*
+when we do {issue} : {issue: Issue} the idea is that the first part is just object destructing. Then we're telling the 
+destructured prop that there's an property named issue that has a type named issue
+*/ 
+
+export default function IssueCard({issue} : {issue: Issue}) {
+    return (
+        <div className="rounded-xl border border-gray-700 bg-gray-800 p-5 flex flex-col gap-3">
+            <div className="flex justify-between items-center"> 
+                <p>Issue #{issue.id}</p>   
+                <p>{issue.status}</p>
+            </div>
+
+            <h2 className="text-2xl">{issue.title}</h2>
+            <p>{issue.body}</p>
+
+            <div className="flex justify-between items-center"> 
+                <p>⬆{issue.upvotes.toString()}</p>
+                <button>Open</button>
+            </div>
+        </div>
+    );
+}
