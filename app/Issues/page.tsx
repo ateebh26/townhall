@@ -1,7 +1,7 @@
 import IssueCard from "@/components/issueCard";
 import { issues } from "@/data/issues"
 
-export default function IssuePage() {
+export default function Page() {
   return (
       <main className="flex flex-col gap-4 p-5 max-w-3xl mx-auto w-full">
         <h1 className="text-3xl text-center">Welcome to the issues page!</h1>

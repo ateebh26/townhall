@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Issue } from "../types/issue"
 
 /*
@@ -21,7 +22,7 @@ export default function IssueCard({issue} : {issue: Issue}) {
 
             <div className="flex justify-between items-center"> 
                 <p>⬆{issue.upvotes.toString()}</p>
-                <button>Open issue</button>
+                <Link href={`../Issues/${encodeURIComponent(issue.id)}`}>Open issue</Link>
             </div>
         </div>
     );
