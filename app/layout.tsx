@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 /*
 refer to your explanation of issueCard.tsx if you want to understand what the whole children thing is. Basically 
-React.ReactNode is storing the current child to render afaik
+React.ReactNode is the type and the children variable contains content that we can render
 */ 
 
 export default function RootLayout({ children }: {children: React.ReactNode}) {

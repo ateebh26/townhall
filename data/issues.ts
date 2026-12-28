@@ -9,7 +9,7 @@ status: "open" | "under-review" | "resolved";
 createdAt: string; 
 */
 
-import { Issue } from "../types/issue";
+import { Issue } from "@/types/issue";
 
 export const issues: Issue[] = [
     {
