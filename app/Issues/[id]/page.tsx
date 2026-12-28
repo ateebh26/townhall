@@ -26,8 +26,6 @@ export default async function Page(
 
     //in theory unless im stupid this should give us a new array containing all the relevant replies that should then render
     const relevantReplies = replies.filter(reply => reply.issueId === id)
-    console.log(relevantReplies)
-
 
     if (idIndex === -1) {
         notFound();

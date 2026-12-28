@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function IssuePage({issue} : {issue: Issue}) {
     return (
-        <main className="flex flex-col">
+        <div className="flex flex-col">
             <Link href="/Issues" className="p-2">⬅ Back to issues</Link>
         
             <div className="rounded-xl border border-gray-700 bg-gray-800 p-5 flex flex-col gap-3 shadow-xl/30 shadow-gray-700">
@@ -23,6 +23,6 @@ export default function IssuePage({issue} : {issue: Issue}) {
                     <p>⬆{issue.upvotes.toString()} students support this!</p>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }
