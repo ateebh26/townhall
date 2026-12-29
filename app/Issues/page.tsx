@@ -1,7 +1,18 @@
 import IssueCard from "@/components/issueCard";
-import { issues } from "@/data/issues"
+import { Issue } from "@/types/issue";
+import { createClient } from "../../utils/supabase/server"
+import { cookies } from "next/headers"
 
-export default function Page() {
+export const instant = false; 
+
+export default async function Page() {
+
+  //what the fuck is this leading part doing 
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore)
+
+  const { data: issues } = await supabase.from('issues').select()
+
   return (
     <main className="flex flex-col gap-4 p-5 max-w-3xl mx-auto w-full">
       <h1 className="text-3xl text-center">Welcome to the issues page!</h1>
@@ -15,7 +26,8 @@ export default function Page() {
 
         {
           //when you do a map you have to remember to assign a key, otherwise javascript really doesn't like it
-          issues.map((issue) => (
+          //why did i do the question mark. Apparently it tells the undefined case to stfu 
+          issues?.map((issue) => (
             <IssueCard key={issue.id} issue={issue} />
           ))}
       </div>
