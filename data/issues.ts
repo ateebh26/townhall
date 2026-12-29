@@ -35,6 +35,14 @@ export const issues: Issue[] = [
         upvotes: 999999999,
         status: "resolved",
         createdAt: "0000"
-    }
+    },
+    {
+        id: "004",
+        title: "Concerns regarding laboratory scheduling and overlapping assessment deadlines",
+        body: "Several students have expressed concerns about the current laboratory schedule, particularly during weeks where multiple midterms, assignments, and presentations are scheduled simultaneously. While we understand that laboratory availability and instructor schedules impose certain constraints, the current arrangement makes it difficult to adequately prepare for assessments while fulfilling our laboratory responsibilities. Some students also have employment, volunteering, and commuting commitments that make last-minute scheduling changes particularly challenging. Would it be possible to communicate laboratory schedules further in advance, or coordinate assessment deadlines between courses to reduce the concentration of academic responsibilities within individual weeks?",
+        upvotes: 37,
+        status: "under-review",
+        createdAt: "2100"
+    },
 ];
 

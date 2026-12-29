@@ -18,7 +18,7 @@ export default function IssueCard({issue} : {issue: Issue}) {
             </div>
 
             <h2 className="text-2xl">{issue.title}</h2>
-            <p>{issue.body}</p>
+            <p className="line-clamp-3">{issue.body}</p>
 
             <div className="flex justify-between items-center"> 
                 <p>⬆{issue.upvotes.toString()}</p>
