@@ -35,7 +35,7 @@ export default async function Page(
     const mappedIssue = mapIssue(issue) 
     const mappedReplies = replies.map(mapReply)
 
-    if(!replies) {
+    if(mappedReplies.length === 0) {
         return (
             <main className="flex flex-col gap-4 p-5 max-w-5xl mx-auto w-full">
                 <IssuePage issue={mappedIssue} />

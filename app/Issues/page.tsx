@@ -32,9 +32,11 @@ async function IssuesList() {
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore)
 
-  const { data: issues } = await supabase.from('issues').select().order('id')
+  const { data: issues, error } = await supabase.from('issues').select().order('id')
 
-  const mappedIssues = issues?.map(mapIssue)
+  if(error) {throw new Error(`failed to load issues: ${error.message}`)}
+
+  const mappedIssues = issues.map(mapIssue)
 
   return (
     <div className="py-1 flex flex-col gap-4">
