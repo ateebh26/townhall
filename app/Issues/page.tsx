@@ -1,5 +1,11 @@
+import { createClient } from "../../utils/supabase/server"
+import { cookies } from "next/headers"
+
 import IssueCard from "@/components/issueCard";
-import { issues } from "@/data/issues"
+
+import mapIssue from "@/lib/mappers/mapIssue"
+
+import { Suspense } from "react";
 
 export default function Page() {
   return (
@@ -11,14 +17,34 @@ export default function Page() {
         so don't be shy to suggest something you believe in!
       </h2>
 
-      <div className="py-1 flex flex-col gap-4">
-
-        {
-          //when you do a map you have to remember to assign a key, otherwise javascript really doesn't like it
-          issues.map((issue) => (
-            <IssueCard key={issue.id} issue={issue} />
-          ))}
-      </div>
+      <Suspense fallback={<p>loading issues...</p>}>
+        <IssuesList />
+      </Suspense>
     </main>
   );
+}
+
+// keep an async function outside the export default so thank the lord we can use a suspense tag 
+// everything needs to be in the suspense tag to work, so this way everything gets there
+
+async function IssuesList() {
+  //still not sure what the fuck is this leading part doing 
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore)
+
+  const { data: issues, error } = await supabase.from('issues').select().order('id')
+
+  if(error) {throw new Error(`failed to load issues: ${error.message}`)}
+
+  const mappedIssues = issues.map(mapIssue)
+
+  return (
+    <div className="py-1 flex flex-col gap-4">
+      {
+        mappedIssues?.map((issue) => (
+          <IssueCard key={issue.id} issue={issue} />
+        ))
+      }
+    </div>
+  )
 }
