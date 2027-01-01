@@ -2,6 +2,10 @@ import { Issue } from "@/types/issue";
 import Link from "next/link";
 
 export default function IssuePage({issue} : {issue: Issue}) {
+
+    const rawDate = issue.createdAt
+    const dateObj = new Date(rawDate);
+    
     return (
         <div className="flex flex-col">
             <Link href="/Issues" className="p-2">⬅ Back to issues</Link>
@@ -21,6 +25,7 @@ export default function IssuePage({issue} : {issue: Issue}) {
 
                 <div className="flex justify-between items-center"> 
                     <p>⬆{issue.upvotes.toString()} students support this!</p>
+                    <p>Published: {dateObj.toLocaleDateString()}</p>
                 </div>
             </div>
         </div>

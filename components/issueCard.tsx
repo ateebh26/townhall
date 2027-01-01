@@ -7,17 +7,22 @@ destructured prop that there's an property named issue that has a type named iss
 */ 
 
 export default function IssueCard({issue} : {issue: Issue}) {
+    
+    const rawDate = issue.createdAt
+    const dateObj = new Date(rawDate);
+
     return (
         <div className="rounded-xl border border-gray-700 bg-gray-800 p-5 flex flex-col gap-3 shadow-xl/30 shadow-gray-700">
             <div className="flex justify-between items-center"> 
                 <p>Issue #{issue.id}</p>
 
-                    <div className="border border-gray-500 bg-gray-600 rounded-xl p-1.5">
-                        <p>{issue.status}</p>
-                    </div>
+                <div className="border border-gray-500 bg-gray-600 rounded-xl p-1.5">
+                    <p>{issue.status}</p>
+                </div>
             </div>
 
             <h2 className="text-2xl">{issue.title}</h2>
+            <p>Published: {dateObj.toLocaleDateString()}</p>
             <p className="line-clamp-3">{issue.body}</p>
 
             <div className="flex justify-between items-center"> 
