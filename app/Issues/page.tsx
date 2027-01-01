@@ -1,18 +1,13 @@
-import IssueCard from "@/components/issueCard";
-import { Issue } from "@/types/issue";
 import { createClient } from "../../utils/supabase/server"
 import { cookies } from "next/headers"
 
-export const instant = false; 
+import IssueCard from "@/components/issueCard";
 
-export default async function Page() {
+import mapIssue from "@/lib/mappers/mapIssue"
 
-  //what the fuck is this leading part doing 
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore)
+import { Suspense } from "react";
 
-  const { data: issues } = await supabase.from('issues').select()
-
+export default function Page() {
   return (
     <main className="flex flex-col gap-4 p-5 max-w-3xl mx-auto w-full">
       <h1 className="text-3xl text-center">Welcome to the issues page!</h1>
@@ -22,15 +17,32 @@ export default async function Page() {
         so don't be shy to suggest something you believe in!
       </h2>
 
-      <div className="py-1 flex flex-col gap-4">
-
-        {
-          //when you do a map you have to remember to assign a key, otherwise javascript really doesn't like it
-          //why did i do the question mark. Apparently it tells the undefined case to stfu 
-          issues?.map((issue) => (
-            <IssueCard key={issue.id} issue={issue} />
-          ))}
-      </div>
+      <Suspense fallback={<p>loading issues...</p>}>
+        <IssuesList />
+      </Suspense>
     </main>
   );
+}
+
+// keep an async function outside the export default so thank the lord we can use a suspense tag 
+// everything needs to be in the suspense tag to work, so this way everything gets there
+
+async function IssuesList() {
+  //still not sure what the fuck is this leading part doing 
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore)
+
+  const { data: issues } = await supabase.from('issues').select().order('id')
+
+  const mappedIssues = issues?.map(mapIssue)
+
+  return (
+    <div className="py-1 flex flex-col gap-4">
+      {
+        mappedIssues?.map((issue) => (
+          <IssueCard key={issue.id} issue={issue} />
+        ))
+      }
+    </div>
+  )
 }

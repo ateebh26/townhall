@@ -1,11 +1,12 @@
-//you need export const instant = false for asynch stuff otherwise next.js gets real whiny. Idk why. 
+//using export const instant and not suspense because everything in this page really does depend on the data being ready
 export const instant = false;
 
 import IssuePage from "@/components/issuePage";
 import ReplyPage from "@/components/replyPage";
 
-//import { issues } from "@/data/issues";
-// import { replies } from "@/data/replies";
+import mapIssue from "@/lib/mappers/mapIssue";
+import mapReply from "@/lib/mappers/mapReply";
+
 import { notFound } from 'next/navigation';
 
 import { createClient } from "../../../utils/supabase/server"
@@ -21,31 +22,34 @@ export default async function Page(
     const cookieStore = await cookies();
     const supabase = createClient(cookieStore)
 
-    const { data: issues } = await supabase.from('issues').select()
-    const { data: replies } = await supabase.from('replies').select()
-    
-    const idIndex = issues?.findIndex(issue => issue.id === id);
+    const [{data: issue, error: issueError}, {data: replies, error: repliesError}] = await Promise.all([
+        supabase.from('issues').select().eq("id", id).maybeSingle(),
+        supabase.from('replies').select().eq("issue_id", id).order("id")
+    ])
 
-    //in theory unless im stupid this should give us a new array containing all the relevant replies that should then render
-    const relevantReplies = replies?.filter(reply => reply.issue_id === id)
+    if(issueError) {throw new Error(`Issue fetching failed ${issueError.message}`)}
+    if(repliesError) {throw new Error(`Reply fetching failed ${repliesError.message}`)}
 
-    if (idIndex === -1) {
-        notFound();
-    } else if (idIndex != -1 && relevantReplies?.length === 0 && issues != null && idIndex != undefined) {
+    if(!issue) {notFound();}
+
+    const mappedIssue = mapIssue(issue) 
+    const mappedReplies = replies.map(mapReply)
+
+    if(!replies) {
         return (
             <main className="flex flex-col gap-4 p-5 max-w-5xl mx-auto w-full">
-                <IssuePage issue={issues[idIndex]} />
+                <IssuePage issue={mappedIssue} />
                 <h1 className="text-3xl py-5">Sorry! Currently there are no representative responses to display.</h1>
             </main>
         );
-    } else if (issues != null && idIndex != undefined) {
+    } else {
         return(
             <main className="flex flex-col gap-4 p-5 max-w-5xl mx-auto w-full">
-                <IssuePage issue={issues[idIndex]} />
+                <IssuePage issue={mappedIssue} />
                 <h1 className="text-3xl py-5">Representative Responses</h1>
 
                 <div className="flex flex-col gap-4 max-w-3xl">
-                {relevantReplies?.map((reply) => (
+                {mappedReplies.map((reply) => (
                     <ReplyPage key={reply.id} reply={reply} /> 
                 ))}
                 </div>
